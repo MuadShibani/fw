@@ -9,8 +9,8 @@ class Startup extends Model
     protected $table = 'startups';
 
     protected $fillable = [
-        'name', 'sector',
+        'name', 'name_ar', 'sector', 'sector_ar',
         'description_en', 'description_ar',
-        'logo_url', 'stage', 'founder_name',
+        'logo_url', 'stage', 'stage_ar', 'founder_name',
     ];
 }

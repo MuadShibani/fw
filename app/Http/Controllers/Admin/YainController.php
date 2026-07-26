@@ -13,7 +13,7 @@ class YainController extends Controller
     {
         return view('admin.yain.index', [
             'investors' => Investor::all(),
-            'startups'  => Startup::all(),
+            'startups' => Startup::all(),
         ]);
     }
 
@@ -26,17 +26,18 @@ class YainController extends Controller
     public function storeInvestor(Request $request)
     {
         $data = $request->validate([
-            'name_en'      => 'required|string|max:255',
-            'name_ar'      => 'required|string|max:255',
-            'role_en'      => 'required|string|max:255',
-            'role_ar'      => 'required|string|max:255',
-            'bio_en'       => 'required|string',
-            'bio_ar'       => 'required|string',
-            'image_url'    => 'required|string',
+            'name_en' => 'required|string|max:255',
+            'name_ar' => 'required|string|max:255',
+            'role_en' => 'required|string|max:255',
+            'role_ar' => 'required|string|max:255',
+            'bio_en' => 'required|string',
+            'bio_ar' => 'required|string',
+            'image_url' => 'required|string',
             'linkedin_url' => 'nullable|string',
-            'twitter_url'  => 'nullable|string',
+            'twitter_url' => 'nullable|string',
         ]);
         Investor::create($data);
+
         return redirect('/admin/yain')->with('success', 'Investor added.');
     }
 
@@ -49,23 +50,25 @@ class YainController extends Controller
     {
         $item = Investor::findOrFail($id);
         $data = $request->validate([
-            'name_en'      => 'required|string|max:255',
-            'name_ar'      => 'required|string|max:255',
-            'role_en'      => 'required|string|max:255',
-            'role_ar'      => 'required|string|max:255',
-            'bio_en'       => 'required|string',
-            'bio_ar'       => 'required|string',
-            'image_url'    => 'required|string',
+            'name_en' => 'required|string|max:255',
+            'name_ar' => 'required|string|max:255',
+            'role_en' => 'required|string|max:255',
+            'role_ar' => 'required|string|max:255',
+            'bio_en' => 'required|string',
+            'bio_ar' => 'required|string',
+            'image_url' => 'required|string',
             'linkedin_url' => 'nullable|string',
-            'twitter_url'  => 'nullable|string',
+            'twitter_url' => 'nullable|string',
         ]);
         $item->update($data);
+
         return redirect('/admin/yain')->with('success', 'Investor updated.');
     }
 
     public function destroyInvestor(int $id)
     {
         Investor::findOrFail($id)->delete();
+
         return redirect('/admin/yain')->with('success', 'Investor deleted.');
     }
 
@@ -78,15 +81,19 @@ class YainController extends Controller
     public function storeStartup(Request $request)
     {
         $data = $request->validate([
-            'name'           => 'required|string|max:255',
-            'sector'         => 'required|string|max:100',
+            'name' => 'required|string|max:255',
+            'name_ar' => 'nullable|string|max:255',
+            'sector' => 'required|string|max:100',
+            'sector_ar' => 'nullable|string|max:100',
             'description_en' => 'required|string',
             'description_ar' => 'required|string',
-            'logo_url'       => 'required|string',
-            'stage'          => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
-            'founder_name'   => 'nullable|string|max:255',
+            'logo_url' => 'required|string',
+            'stage' => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
+            'stage_ar' => 'nullable|string|max:100',
+            'founder_name' => 'nullable|string|max:255',
         ]);
         Startup::create($data);
+
         return redirect('/admin/yain')->with('success', 'Startup added.');
     }
 
@@ -99,21 +106,26 @@ class YainController extends Controller
     {
         $item = Startup::findOrFail($id);
         $data = $request->validate([
-            'name'           => 'required|string|max:255',
-            'sector'         => 'required|string|max:100',
+            'name' => 'required|string|max:255',
+            'name_ar' => 'nullable|string|max:255',
+            'sector' => 'required|string|max:100',
+            'sector_ar' => 'nullable|string|max:100',
             'description_en' => 'required|string',
             'description_ar' => 'required|string',
-            'logo_url'       => 'required|string',
-            'stage'          => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
-            'founder_name'   => 'nullable|string|max:255',
+            'logo_url' => 'required|string',
+            'stage' => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
+            'stage_ar' => 'nullable|string|max:100',
+            'founder_name' => 'nullable|string|max:255',
         ]);
         $item->update($data);
+
         return redirect('/admin/yain')->with('success', 'Startup updated.');
     }
 
     public function destroyStartup(int $id)
     {
         Startup::findOrFail($id)->delete();
+
         return redirect('/admin/yain')->with('success', 'Startup deleted.');
     }
 }

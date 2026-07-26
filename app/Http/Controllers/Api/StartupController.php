@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Startup;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class StartupController extends Controller
 {
@@ -22,13 +22,16 @@ class StartupController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'name'           => 'required|string|max:255',
-            'sector'         => 'required|string|max:100',
+            'name' => 'required|string|max:255',
+            'name_ar' => 'nullable|string|max:255',
+            'sector' => 'required|string|max:100',
+            'sector_ar' => 'nullable|string|max:100',
             'description_en' => 'required|string',
             'description_ar' => 'required|string',
-            'logo_url'       => 'required|string',
-            'stage'          => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
-            'founder_name'   => 'nullable|string|max:255',
+            'logo_url' => 'required|string',
+            'stage' => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
+            'stage_ar' => 'nullable|string|max:100',
+            'founder_name' => 'nullable|string|max:255',
         ]);
 
         return response()->json(Startup::create($data), 201);
@@ -39,22 +42,27 @@ class StartupController extends Controller
         $item = Startup::findOrFail($id);
 
         $data = $request->validate([
-            'name'           => 'sometimes|string|max:255',
-            'sector'         => 'sometimes|string|max:100',
+            'name' => 'sometimes|string|max:255',
+            'name_ar' => 'nullable|string|max:255',
+            'sector' => 'sometimes|string|max:100',
+            'sector_ar' => 'nullable|string|max:100',
             'description_en' => 'sometimes|string',
             'description_ar' => 'sometimes|string',
-            'logo_url'       => 'sometimes|string',
-            'stage'          => 'sometimes|in:Pre-Seed,Seed,Series A,Bootstrapped',
-            'founder_name'   => 'nullable|string|max:255',
+            'logo_url' => 'sometimes|string',
+            'stage' => 'sometimes|in:Pre-Seed,Seed,Series A,Bootstrapped',
+            'stage_ar' => 'nullable|string|max:100',
+            'founder_name' => 'nullable|string|max:255',
         ]);
 
         $item->update($data);
+
         return response()->json($item);
     }
 
     public function destroy(int $id): JsonResponse
     {
         Startup::findOrFail($id)->delete();
+
         return response()->json(['message' => 'Deleted successfully']);
     }
 }

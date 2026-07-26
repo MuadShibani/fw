@@ -23,16 +23,19 @@ class LibraryController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'title_en'       => 'required|string|max:255',
-            'title_ar'       => 'required|string|max:255',
+            'title_en' => 'required|string|max:255',
+            'title_ar' => 'required|string|max:255',
             'description_en' => 'nullable|string',
             'description_ar' => 'nullable|string',
-            'type'           => 'required|in:document,image,video',
-            'url'            => 'required|string',
-            'file_date'      => 'required|date',
-            'size'           => 'nullable|string|max:50',
+            'type' => 'required|in:document,image,video',
+            'url' => 'required|string',
+            'cover_url' => 'nullable|string',
+            'file_date' => 'required|date',
+            'size' => 'nullable|string|max:50',
         ]);
+
         Library::create($data);
+
         return redirect('/admin/library')->with('success', 'Library item added.');
     }
 
@@ -45,22 +48,26 @@ class LibraryController extends Controller
     {
         $item = Library::findOrFail($id);
         $data = $request->validate([
-            'title_en'       => 'required|string|max:255',
-            'title_ar'       => 'required|string|max:255',
+            'title_en' => 'required|string|max:255',
+            'title_ar' => 'required|string|max:255',
             'description_en' => 'nullable|string',
             'description_ar' => 'nullable|string',
-            'type'           => 'required|in:document,image,video',
-            'url'            => 'required|string',
-            'file_date'      => 'required|date',
-            'size'           => 'nullable|string|max:50',
+            'type' => 'required|in:document,image,video',
+            'url' => 'required|string',
+            'cover_url' => 'nullable|string',
+            'file_date' => 'required|date',
+            'size' => 'nullable|string|max:50',
         ]);
+
         $item->update($data);
+
         return redirect('/admin/library')->with('success', 'Library item updated.');
     }
 
     public function destroy(int $id)
     {
         Library::findOrFail($id)->delete();
+
         return redirect('/admin/library')->with('success', 'Library item deleted.');
     }
 }

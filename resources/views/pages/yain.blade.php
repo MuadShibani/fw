@@ -2,7 +2,10 @@
 @section('title', $page->{'title_'.$lang})
 
 @section('content')
-@php $cf = $page->custom_fields ?? []; @endphp
+@php
+    $cf = $page->custom_fields ?? [];
+    $isRTL = $lang === 'ar';
+@endphp
 
 <section class="page-hero" @if($page->image_url) style="background-image:url('{{ $page->image_url }}');background-size:cover;" @else style="background-color:#A2C59A;color:#524037;" @endif>
     <div class="container">
@@ -46,20 +49,34 @@
 
 <section class="section">
     <div class="container">
+        <a href="https://enterprise-readiness-navigator.ai.studio/" target="_blank" rel="noopener" class="assessment-banner">
+            <div>
+                <span class="assessment-banner-kicker">{{ $lang==='en' ? 'Assessment Tool' : 'أداة التقييم' }}</span>
+                <h2>{{ $lang==='en' ? 'Enterprise Readiness Navigator' : 'مؤشر جاهزية المؤسسات' }}</h2>
+                <p>{{ $lang==='en' ? 'Assess your company readiness and identify the next steps for growth and investment.' : 'قيّم جاهزية شركتك وحدد الخطوات التالية للنمو والاستثمار.' }}</p>
+            </div>
+            <span class="assessment-banner-action">{{ $lang==='en' ? 'Start Assessment' : 'ابدأ التقييم' }} {{ $isRTL ? '←' : '→' }}</span>
+        </a>
+
         <div class="section-header">
             <h2 class="section-title">{{ $cf['portfolioTitle'][$lang] ?? ($lang==='en' ? "Companies' Profile" : 'بطاقة الشركات') }}</h2>
             <p class="section-subtitle">{{ $cf['portfolioSubtitle'][$lang] ?? '' }}</p>
         </div>
         <div class="company-profile-grid">
             @forelse ($startups as $startup)
+                @php
+                    $startupName = $lang === 'ar' && $startup->name_ar ? $startup->name_ar : $startup->name;
+                    $startupSector = $lang === 'ar' && $startup->sector_ar ? $startup->sector_ar : $startup->sector;
+                    $startupStage = $lang === 'ar' && $startup->stage_ar ? $startup->stage_ar : $startup->stage;
+                @endphp
                 <article class="company-card">
                     <div class="company-card-photo">
-                        <img src="{{ $startup->logo_url }}" alt="{{ $startup->name }}" loading="lazy">
+                        <img src="{{ $startup->logo_url }}" alt="{{ $startupName }}" loading="lazy">
                     </div>
-                    <h3 class="company-card-name">{{ $startup->name }}</h3>
+                    <h3 class="company-card-name">{{ $startupName }}</h3>
                     <div class="company-card-chips">
-                        <span class="chip chip-sector">{{ $startup->sector }}</span>
-                        <span class="chip chip-stage chip-stage-{{ strtolower(str_replace([' ','-','/'],'-',$startup->stage)) }}">{{ $startup->stage }}</span>
+                        <span class="chip chip-sector">{{ $startupSector }}</span>
+                        <span class="chip chip-stage chip-stage-{{ strtolower(str_replace([' ','-','/'],'-',$startup->stage)) }}">{{ $startupStage }}</span>
                     </div>
                     <div class="company-card-desc prose-content">{!! \App\Support\Content::format($startup->{'description_'.$lang}) !!}</div>
                     @if ($startup->founder_name)

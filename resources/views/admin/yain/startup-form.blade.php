@@ -8,20 +8,32 @@
         @if($item) @method('PUT') @endif
         <div class="form-grid-2">
             <div class="form-group">
-                <label>Name *</label>
+                <label>Name (English) *</label>
                 <input type="text" name="name" value="{{ old('name', $item->name ?? '') }}" class="form-input" required>
             </div>
             <div class="form-group">
-                <label>Sector *</label>
+                <label>Name (Arabic)</label>
+                <input type="text" name="name_ar" value="{{ old('name_ar', $item->name_ar ?? '') }}" class="form-input" dir="rtl">
+            </div>
+            <div class="form-group">
+                <label>Sector (English) *</label>
                 <input type="text" name="sector" value="{{ old('sector', $item->sector ?? '') }}" class="form-input" placeholder="Fintech, AgriTech..." required>
             </div>
             <div class="form-group">
-                <label>Stage *</label>
+                <label>Sector (Arabic)</label>
+                <input type="text" name="sector_ar" value="{{ old('sector_ar', $item->sector_ar ?? '') }}" class="form-input" dir="rtl" placeholder="تقنية مالية، تقنية زراعية...">
+            </div>
+            <div class="form-group">
+                <label>Stage (English) *</label>
                 <select name="stage" class="form-input" required>
                     @foreach(['Pre-Seed','Seed','Series A','Bootstrapped'] as $stage)
                     <option value="{{ $stage }}" {{ old('stage', $item->stage ?? '') === $stage ? 'selected' : '' }}>{{ $stage }}</option>
                     @endforeach
                 </select>
+            </div>
+            <div class="form-group">
+                <label>Stage (Arabic)</label>
+                <input type="text" name="stage_ar" value="{{ old('stage_ar', $item->stage_ar ?? '') }}" class="form-input" dir="rtl" placeholder="ما قبل التأسيس، مرحلة البذرة...">
             </div>
             <div class="form-group">
                 <label>Founder Name</label>
