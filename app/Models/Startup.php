@@ -11,6 +11,6 @@ class Startup extends Model
     protected $fillable = [
         'name', 'name_ar', 'sector', 'sector_ar',
         'description_en', 'description_ar',
-        'logo_url', 'stage', 'stage_ar', 'founder_name',
+        'logo_url', 'stage', 'stage_ar', 'founder_name', 'founder_name_ar',
     ];
 }

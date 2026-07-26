@@ -89,8 +89,9 @@ class YainController extends Controller
             'description_ar' => 'required|string',
             'logo_url' => 'required|string',
             'stage' => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
-            'stage_ar' => 'nullable|string|max:100',
+            'stage_ar' => 'nullable|in:ما قبل التأسيس,مرحلة البذرة,السلسلة أ,تمويل ذاتي',
             'founder_name' => 'nullable|string|max:255',
+            'founder_name_ar' => 'nullable|string|max:255',
         ]);
         Startup::create($data);
 
@@ -114,8 +115,9 @@ class YainController extends Controller
             'description_ar' => 'required|string',
             'logo_url' => 'required|string',
             'stage' => 'required|in:Pre-Seed,Seed,Series A,Bootstrapped',
-            'stage_ar' => 'nullable|string|max:100',
+            'stage_ar' => 'nullable|in:ما قبل التأسيس,مرحلة البذرة,السلسلة أ,تمويل ذاتي',
             'founder_name' => 'nullable|string|max:255',
+            'founder_name_ar' => 'nullable|string|max:255',
         ]);
         $item->update($data);
 

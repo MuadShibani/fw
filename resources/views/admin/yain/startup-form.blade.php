@@ -33,11 +33,20 @@
             </div>
             <div class="form-group">
                 <label>Stage (Arabic)</label>
-                <input type="text" name="stage_ar" value="{{ old('stage_ar', $item->stage_ar ?? '') }}" class="form-input" dir="rtl" placeholder="ما قبل التأسيس، مرحلة البذرة...">
+                <select name="stage_ar" class="form-input" dir="rtl">
+                    <option value="">اختر المرحلة</option>
+                    @foreach(['ما قبل التأسيس','مرحلة البذرة','السلسلة أ','تمويل ذاتي'] as $stageAr)
+                    <option value="{{ $stageAr }}" {{ old('stage_ar', $item->stage_ar ?? '') === $stageAr ? 'selected' : '' }}>{{ $stageAr }}</option>
+                    @endforeach
+                </select>
             </div>
             <div class="form-group">
-                <label>Founder Name</label>
+                <label>Founder Name (English)</label>
                 <input type="text" name="founder_name" value="{{ old('founder_name', $item->founder_name ?? '') }}" class="form-input">
+            </div>
+            <div class="form-group">
+                <label>Founder Name (Arabic)</label>
+                <input type="text" name="founder_name_ar" value="{{ old('founder_name_ar', $item->founder_name_ar ?? '') }}" class="form-input" dir="rtl">
             </div>
         </div>
         <div class="mt-4">

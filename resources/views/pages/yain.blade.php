@@ -65,9 +65,16 @@
         <div class="company-profile-grid">
             @forelse ($startups as $startup)
                 @php
+                    $stageTranslations = [
+                        'Pre-Seed' => 'ما قبل التأسيس',
+                        'Seed' => 'مرحلة البذرة',
+                        'Series A' => 'السلسلة أ',
+                        'Bootstrapped' => 'تمويل ذاتي',
+                    ];
                     $startupName = $lang === 'ar' && $startup->name_ar ? $startup->name_ar : $startup->name;
                     $startupSector = $lang === 'ar' && $startup->sector_ar ? $startup->sector_ar : $startup->sector;
-                    $startupStage = $lang === 'ar' && $startup->stage_ar ? $startup->stage_ar : $startup->stage;
+                    $startupStage = $lang === 'ar' ? ($startup->stage_ar ?: ($stageTranslations[$startup->stage] ?? $startup->stage)) : $startup->stage;
+                    $startupFounder = $lang === 'ar' && $startup->founder_name_ar ? $startup->founder_name_ar : $startup->founder_name;
                 @endphp
                 <article class="company-card">
                     <div class="company-card-photo">
@@ -79,8 +86,8 @@
                         <span class="chip chip-stage chip-stage-{{ strtolower(str_replace([' ','-','/'],'-',$startup->stage)) }}">{{ $startupStage }}</span>
                     </div>
                     <div class="company-card-desc prose-content">{!! \App\Support\Content::format($startup->{'description_'.$lang}) !!}</div>
-                    @if ($startup->founder_name)
-                        <p class="company-card-founder">👤 {{ $startup->founder_name }}</p>
+                    @if ($startupFounder)
+                        <p class="company-card-founder">👤 {{ $startupFounder }}</p>
                     @endif
                 </article>
             @empty
