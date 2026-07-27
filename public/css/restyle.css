@@ -119,17 +119,31 @@ body.font-arabic, .font-arabic, [dir="rtl"] {
     font-family: 'AGC', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 [dir="rtl"] .nav-link,
+[dir="rtl"] button.nav-link,
+[dir="rtl"] a.nav-link,
 [dir="rtl"] .dropdown-item,
 [dir="rtl"] .mobile-link,
 [dir="rtl"] .mobile-group-label,
 [dir="rtl"] .btn-lang {
-    font-family: 'AGC', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    letter-spacing: 0;
-    text-transform: none;
+    font-family: 'AGC', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
-[dir="rtl"] .nav-link {
-    font-size: 1.02rem;
-    font-weight: 700;
+[dir="rtl"] .navbar .nav-link,
+[dir="rtl"] .navbar button.nav-link,
+[dir="rtl"] .navbar a.nav-link {
+    font-size: 1.04rem !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+[dir="rtl"] .navbar .dropdown-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+}
+[dir="rtl"] .navbar .dropdown-item {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
 }
 
 h1, h2, h3, h4 { color: var(--brown); font-weight: 700; letter-spacing: -.005em; }

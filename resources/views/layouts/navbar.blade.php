@@ -24,6 +24,12 @@
                 ['en' => 'News & Media', 'ar' => 'الأخبار والوسائط', 'path' => '/media'],
             ]
         ],
+        [
+            'en' => 'Assessment Tool',
+            'ar' => 'أداة التقييم',
+            'path' => 'https://enterprise-readiness-navigator.ai.studio/',
+            'external' => true,
+        ],
         ['en' => 'Contact Us', 'ar' => 'تواصل معنا', 'path' => '/contact'],
     ];
 @endphp
@@ -62,7 +68,8 @@
                     @else
                         <li class="nav-item">
                             <a href="{{ $link['path'] }}"
-                               class="nav-link {{ ('/' . $currentRoute === $link['path'] || ($link['path'] === '/' && $currentRoute === '')) ? 'active' : '' }}">
+                               @if(!empty($link['external'])) target="_blank" rel="noopener" @endif
+                               class="nav-link {{ empty($link['external']) && ('/' . $currentRoute === $link['path'] || ($link['path'] === '/' && $currentRoute === '')) ? 'active' : '' }}">
                                 {{ $link[$lang] }}
                             </a>
                         </li>
@@ -96,7 +103,7 @@
                         @endforeach
                     </div>
                 @else
-                    <a href="{{ $link['path'] }}" class="mobile-link {{ ('/' . $currentRoute === $link['path']) ? 'active' : '' }}">
+                    <a href="{{ $link['path'] }}" @if(!empty($link['external'])) target="_blank" rel="noopener" @endif class="mobile-link {{ empty($link['external']) && ('/' . $currentRoute === $link['path']) ? 'active' : '' }}">
                         {{ $link[$lang] }}
                     </a>
                 @endif

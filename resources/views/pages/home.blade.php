@@ -237,13 +237,13 @@
     $componentLogos = [
         'sil' => 'images/logo-sil.png',
         'accelerator' => 'images/logo-wathba-accelerator.jpg',
-        'yain' => 'images/wathba.png',
+        'yain' => 'images/logo-yain.png',
         'wiif' => 'images/wathba.png',
     ];
     $componentLogoStyles = [
         'sil' => 'max-width:92px;max-height:48px;',
         'accelerator' => 'max-width:78px;max-height:56px;',
-        'yain' => 'max-width:78px;max-height:50px;',
+        'yain' => 'max-width:118px;max-height:44px;',
         'wiif' => 'max-width:78px;max-height:50px;',
     ];
     $orderedPrograms = $programs->sortBy(fn ($program) => $componentOrder[$program->id] ?? 99)->values();
