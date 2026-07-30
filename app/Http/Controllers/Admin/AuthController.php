@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -28,8 +29,18 @@ class AuthController extends Controller
         $user = User::where('username', $request->username)->first();
 
         if (! $user || $user->role !== 'admin' || ! Hash::check($request->password, $user->password)) {
+            Log::warning('Failed admin login attempt', [
+                'username' => $request->username,
+                'ip' => $request->ip(),
+                'user_agent' => $request->userAgent()
+            ]);
             return back()->withErrors(['username' => 'Invalid credentials.'])->withInput();
         }
+
+        Log::info('Successful admin login', [
+            'username' => $user->username,
+            'ip' => $request->ip()
+        ]);
 
         $request->session()->regenerate();
 

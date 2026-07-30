@@ -48,13 +48,13 @@ Route::middleware(['web', SetLanguage::class])->group(function () {
     Route::get('/media', [MediaWebController::class,   'index'])->name('media.index');
     Route::get('/media/{id}', [MediaWebController::class,   'show'])->name('media.show');
     Route::get('/contact', [ContactWebController::class, 'index'])->name('contact.index');
-    Route::post('/contact', [ContactWebController::class, 'store'])->name('contact.store');
+    Route::post('/contact', [ContactWebController::class, 'store'])->middleware('throttle:5,60')->name('contact.store');
 });
 
 // Admin guest
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuth::class, 'loginForm'])->name('login');
-    Route::post('/login', [AdminAuth::class, 'login'])->middleware('throttle:5,1')->name('login.post');
+    Route::post('/login', [AdminAuth::class, 'login'])->middleware('throttle:3,15')->name('login.post');
 });
 
 // Admin protected

@@ -27,6 +27,12 @@
 
                 <form action="/contact" method="POST" class="contact-form">
                     @csrf
+                    {{-- Honeypot to catch bots --}}
+                    <div style="display:none;">
+                        <label for="website_url">Website</label>
+                        <input type="text" id="website_url" name="website_url" value="">
+                    </div>
+                    <input type="hidden" name="recaptcha_token" id="recaptcha_token">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="first_name">{{ $lang === 'en' ? 'First Name' : 'الاسم الأول' }} *</label>
@@ -91,3 +97,25 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+@if(config('services.recaptcha.site_key'))
+<script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.contact-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                        document.getElementById('recaptcha_token').value = token;
+                        form.submit();
+                    });
+                });
+            });
+        }
+    });
+</script>
+@endif
+@endpush

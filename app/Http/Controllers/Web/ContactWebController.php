@@ -18,6 +18,34 @@ class ContactWebController extends Controller
 
     public function store(Request $request)
     {
+        // Honeypot check for bots
+        if (!empty($request->input('website_url'))) {
+            // Silently fail for bots
+            return back()->with('success', 'Your message has been sent. We will get back to you soon.');
+        }
+
+        // reCAPTCHA v3 verification
+        if (config('services.recaptcha.secret_key')) {
+            $recaptchaToken = $request->input('recaptcha_token');
+            if (!$recaptchaToken) {
+                return back()->withErrors(['message' => 'Please verify you are human.'])->withInput();
+            }
+
+            $response = \Illuminate\Support\Facades\Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => config('services.recaptcha.secret_key'),
+                'response' => $recaptchaToken,
+                'remoteip' => $request->ip()
+            ]);
+
+            $result = $response->json();
+
+            // Check if success and score is above threshold (0.5 is standard)
+            if (!isset($result['success']) || !$result['success'] || !isset($result['score']) || $result['score'] < 0.5) {
+                \Illuminate\Support\Facades\Log::warning('reCAPTCHA failed', ['result' => $result, 'ip' => $request->ip()]);
+                return back()->withErrors(['message' => 'Spam detection failed. Please try again.'])->withInput();
+            }
+        }
+
         $data = $request->validate([
             'first_name' => 'required|string|max:100',
             'last_name'  => 'required|string|max:100',
