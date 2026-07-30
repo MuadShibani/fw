@@ -28,6 +28,7 @@
 
         <form action="/admin/login" method="POST" class="login-form">
             @csrf
+            <input type="hidden" name="recaptcha_token" id="recaptcha_token">
             <div class="form-group">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" value="{{ old('username') }}"
@@ -44,5 +45,24 @@
             <a href="/" target="_blank">← Back to Website</a>
         </div>
     </div>
+    @if(config('services.recaptcha.site_key'))
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.login-form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {action: 'login'}).then(function(token) {
+                            document.getElementById('recaptcha_token').value = token;
+                            form.submit();
+                        });
+                    });
+                });
+            }
+        });
+    </script>
+    @endif
 </body>
 </html>

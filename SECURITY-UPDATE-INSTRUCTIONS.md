@@ -3,10 +3,11 @@
 I have implemented strict security measures in your local codebase. Please follow these steps to deploy and activate them on your production server.
 
 ## What was changed in the code:
-1. **Contact Form Protection**: Added Google reCAPTCHA v3 and a honeypot field
-2. **Rate Limiting**: Limited contact form submissions to 5 per hour, and admin logins to 3 per 15 minutes
-3. **Security Headers**: Added strict HTTP headers to prevent XSS and clickjacking
-4. **Audit Logging**: Added logging for successful and failed admin logins
+1. **reCAPTCHA Protection**: Added Google reCAPTCHA v3 to BOTH the Contact Form and the Admin Login page
+2. **Honeypot Trap**: Added a hidden honeypot field to the contact form
+3. **Rate Limiting**: Limited contact form submissions to 5 per hour, and admin logins to 3 per 15 minutes
+4. **Security Headers**: Added strict HTTP headers to prevent XSS and clickjacking
+5. **Audit Logging**: Added logging for successful and failed admin logins
 
 ## Deployment Steps
 
