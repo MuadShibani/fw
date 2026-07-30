@@ -14,6 +14,7 @@ class AuthController extends Controller
         if (session('admin_authenticated')) {
             return redirect('/admin/dashboard');
         }
+
         return view('admin.login');
     }
 
@@ -26,14 +27,16 @@ class AuthController extends Controller
 
         $user = User::where('username', $request->username)->first();
 
-        if (!$user || !Hash::check($request->password, $user->password)) {
+        if (! $user || $user->role !== 'admin' || ! Hash::check($request->password, $user->password)) {
             return back()->withErrors(['username' => 'Invalid credentials.'])->withInput();
         }
 
+        $request->session()->regenerate();
+
         session([
             'admin_authenticated' => true,
-            'admin_user'          => $user->username,
-            'admin_user_id'       => $user->id,
+            'admin_user' => $user->username,
+            'admin_user_id' => $user->id,
         ]);
 
         return redirect('/admin/dashboard');
@@ -42,6 +45,9 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $request->session()->forget(['admin_authenticated', 'admin_user', 'admin_user_id']);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect('/admin/login');
     }
 }

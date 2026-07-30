@@ -1,7 +1,7 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('admin dashboard redirects guests to login', function () {
+    $response = $this->get('/admin/dashboard');
 
-    $response->assertStatus(200);
+    $response->assertRedirect('/admin/login');
 });
