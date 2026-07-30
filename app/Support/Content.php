@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use League\CommonMark\GithubFlavoredMarkdownConverter;
+use Mews\Purifier\Facades\Purifier;
 
 /**
  * Renders user-authored long-form content (blog posts, page bodies, etc.)
@@ -29,6 +30,9 @@ class Content
             'allow_unsafe_links' => false,
         ]);
 
-        return (string) $converter->convert($text);
+        $html = (string) $converter->convert($text);
+        
+        // Sanitize the HTML to prevent XSS attacks
+        return Purifier::clean($html, 'default');
     }
 }

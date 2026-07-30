@@ -41,7 +41,10 @@ class SettingsController extends Controller
     {
         $request->validate([
             'current_password' => 'required|string',
-            'new_password'     => 'required|string|min:6|confirmed',
+            'new_password'     => 'required|string|min:12|regex:/[A-Z]/|regex:/[0-9]/|regex:/[@$!%*?&]/|confirmed',
+        ], [
+            'new_password.regex' => 'Password must contain uppercase, number, and special character (@$!%*?&)',
+            'new_password.min' => 'Password must be at least 12 characters',
         ]);
 
         $user = User::find(session('admin_user_id'));
