@@ -57,10 +57,10 @@
     <div class="partner-bar" aria-label="{{ $partnerLang === 'ar' ? 'شعارات الاتحاد الأوروبي والشركاء' : 'European Union and partner logos' }}" style="height:64px;overflow:hidden;background:#fff;border-bottom:1px solid #ece5d6;box-sizing:border-box;">
         <div class="container partner-bar-inner" style="height:64px;min-height:64px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:nowrap;overflow-x:auto;">
             <div class="partner-bar-logo-item" style="display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
-                <img src="{{ asset('images/eu.jpeg') }}" alt="{{ $euAlt }}" loading="lazy" class="partner-bar-logo partner-bar-logo-eu" style="display:block;height:38px;width:auto;max-width:250px;max-height:52px;object-fit:contain;">
+                <img src="{{ asset('images/logo-hsa-clear.png') }}" alt="HSA" loading="lazy" class="partner-bar-logo partner-bar-logo-hsa" style="display:block;height:44px;width:auto;max-width:120px;max-height:52px;object-fit:contain;">
             </div>
             <div class="partner-bar-logo-item" style="display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
-                <img src="{{ asset('images/logo-hsa-clear.png') }}" alt="HSA" loading="lazy" class="partner-bar-logo partner-bar-logo-hsa" style="display:block;height:44px;width:auto;max-width:120px;max-height:52px;object-fit:contain;">
+                <img src="{{ asset('images/eu.jpeg') }}" alt="{{ $euAlt }}" loading="lazy" class="partner-bar-logo partner-bar-logo-eu" style="display:block;height:38px;width:auto;max-width:250px;max-height:52px;object-fit:contain;">
             </div>
             <div class="partner-bar-logo-item" style="display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
                 <img src="{{ asset('images/logo-rowad-clear.jpg') }}" alt="Rowad Foundation" loading="lazy" class="partner-bar-logo partner-bar-logo-rowad" style="display:block;height:44px;width:auto;max-width:120px;max-height:52px;object-fit:contain;">
